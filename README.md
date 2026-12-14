@@ -79,10 +79,11 @@ filters nothing.
 
 ## Install
 
-Requirements: DSH `0.2.1-rc.x` (built and verified against `0.2.1-rc.5`), Node.js
-`>= 20`, and a Web/Desktop DSH profile for the chat-header control. The Host half
-(commands, injection, evidence filtering, narration) works in any interactive
-profile.
+Requirements: **DSH `0.2.2-rc.5` or `0.3.0-rc.1` only** — these are the two
+versions this release declares support for (`engines.dsh`); other releases are
+rejected by the plugin loader. The chat-header control needs a Web/Desktop DSH
+profile; the Host half (commands, injection, evidence filtering, narration)
+works in any interactive profile.
 
 ### From a local path
 
@@ -405,14 +406,18 @@ user owns the window and the model can only suggest widening it.
 
 ## Compatibility
 
-- DSH `0.2.1-rc.x` — built and verified on `0.2.1-rc.5`; peer ranges
-  `>=0.2.1-rc <2` for `@deepseek-ai/dsh-*` packages, `@deepseek-ai/cordis`
-  `>=4.0.0-rc <5`, `@deepseek-ai/schemastery` `^3.18.0`, `zod` `^4`. The 0.1.0
-  build was also loaded live in a DSH desktop profile: the bundle row and its
-  config schema, the chat-header chip, the Plugins **Configure** control
-  (`plugins.row.config` contributor `dsh-time-pin#dsh-time-pin`) and the
-  `time_pin_status` tool registered and answered.
-- Node.js `>= 20`.
+- **DSH `0.2.2-rc.5` and `0.3.0-rc.1` only.** `engines.dsh` is
+  `0.2.2-rc.5 || 0.3.0-rc.1`; the loader refuses every other DSH version (an
+  unmatching `engines.dsh` wins over peer ranges). The same exact pair is
+  declared for the `@deepseek-ai/dsh-*` peer dependencies.
+- Both supported releases were exercised against this build: DSH 0.3.0-rc.1
+  changed the Session projection registration to an async handle
+  (`await register()` + `handle.stateOf(session)`), while 0.2.2-rc.5 still
+  returns the synchronous registration; the plugin detects both and keeps the
+  deprecated per-key read as a fallback. Client slots, locale, remote commands,
+  config-forms and the tool API are unchanged across the two releases.
+- Node.js is inherited from the running DSH installation (DSH 0.3.x requires
+  Node 24.22.3+); the package itself needs no newer Node than DSH does.
 - The chip/panel needs the Web/Desktop conversation UI
   (`@deepseek-ai/dsh-client-ui-conversation`, loaded together with the shipped
   remote-command and locale modules). The Host half works in any interactive

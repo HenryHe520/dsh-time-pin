@@ -1,6 +1,8 @@
 # dsh-time-pin (时间锚定 / Time Anchor) — design
 
-> Status: shipped design for **0.1.0** (2026-11-04), built against DSH `0.2.1-rc.x`.
+> Status: shipped design for the **0.3.0** line (2026-11-04; DSH compatibility
+> narrowed 2026-12-14), built and supported against DSH `0.2.2-rc.5` and
+> `0.3.0-rc.1` only.
 > Display name: **时间锚定 / Time Anchor** (package id `dsh-time-pin`, internal
 > projection key / tool name / `[TIME PIN]` markers unchanged).
 > This file records *what was decided and why*. User-facing documentation is in
@@ -408,10 +410,20 @@ install or upgrade needs one DSH restart before the Configure control appears.
 
 ## 9. Compatibility and packaging
 
-- `type: module`; Node `>= 20`; peer ranges `>=0.2.1-rc <2` for the
-  `@deepseek-ai/dsh-*` packages used, `@deepseek-ai/cordis >=4.0.0-rc <5`,
-  `@deepseek-ai/schemastery ^3.18.0`, `zod ^4`. Peers are optional so the
-  profile's own copies are used; validated at load.
+- **Supported DSH releases: `0.2.2-rc.5` and `0.3.0-rc.1` only.** `engines.dsh`
+  is `0.2.2-rc.5 || 0.3.0-rc.1`; when present it alone decides compatibility, so
+  every other release is refused by the loader. The same exact pair is declared
+  on the `@deepseek-ai/dsh-*` peer dependencies.
+- `type: module`; peer ranges for the other packages stay
+  `@deepseek-ai/cordis >=4.0.0-rc <5`, `@deepseek-ai/schemastery ^3.18.0`,
+  `zod ^4` (both supported DSH releases ship within these). Peers are optional so
+  the profile's own copies are used.
+- Cross-release host adaptation: DSH 0.3.0-rc.1 makes
+  `ctx.sessionProjections.register()` async and returns a handle
+  (`handle.stateOf(session)` is the new read; the per-key `stateOf(session, key)`
+  is a deprecated fallback). DSH 0.2.2-rc.5 returns the synchronous registration.
+  The plugin detects a thenable registration, keeps the resolved handle, and
+  falls back to the per-key read, so one build runs on both.
 - Bundle layer: `cordis.patch.yml` inserts one Host row (`id: dsh-time-pin`)
   with the default config. The Client half is declared under `dsh.client` and
   served from `lib/client.js`; it is a hand-written lazy bundle (no build step).
@@ -419,7 +431,7 @@ install or upgrade needs one DSH restart before the Configure control appears.
   `dsh plugin --profile <name> add <spec>`. The marketplace does not support
   in-place upgrades for ordinary plugins — upgrades are uninstall + reinstall
   (documented in the README).
-- The 0.1.0 build was installed into a DSH desktop profile and verified live
+- The 0.1.x build was installed into a DSH desktop profile and verified live
   (`0.2.1-rc.5`): the bundle row was active with the config schema, the
   chat-header chip registered and was active, the `time_pin_status` tool
   returned a coherent default-mode snapshot, and the Configure control was

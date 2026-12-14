@@ -9,6 +9,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Nothing yet.
 
+## [0.3.0] - 2026-12-14
+
+**Compatibility narrowed by design.** This release supports exactly two DSH
+releases: `0.2.2-rc.5` and `0.3.0-rc.1`. Every other DSH version is refused by
+the loader.
+
+### Changed
+
+- `engines.dsh` is now `0.2.2-rc.5 || 0.3.0-rc.1`. When present it alone decides
+  compatibility; the same exact pair is declared for the `@deepseek-ai/dsh-*`
+  peer dependencies (`dsh-llm`, `dsh-session`, `dsh-session-projection`,
+  `dsh-tools`). Peer ranges for `@deepseek-ai/cordis`,
+  `@deepseek-ai/schemastery` and `zod` are unchanged because both supported DSH
+  releases ship inside them.
+- Host code adapts to the 0.3.0-rc.1 Session projection API: `register()` now
+  returns a promise for a registration handle, and reads go through
+  `handle.stateOf(session)`. The plugin detects a thenable registration, keeps
+  the resolved handle, and still falls back to the deprecated per-key
+  `stateOf(session, key)` read (which is also the only path on 0.2.2-rc.5).
+  `register()` returning synchronously on 0.2.2-rc.5 keeps working unchanged.
+- README (EN/ZH) and DESIGN state the two supported DSH releases and the
+  cross-release projection adaptation; install requirements no longer claim
+  `0.2.1-rc.x`.
+
+### Compatibility notes
+
+- Verified against the running DSH `0.3.0-rc.1` (loader metadata, plugin
+  install/inspect and the plugin's unit suite); DSH `0.2.2-rc.5` keeps the
+  synchronous projection path the 0.2.0 release already ran.
+- Node.js follows the DSH installation (0.3.x requires Node 24.22.3+); the
+  plugin itself declares no separate Node floor beyond the package's own.
+
 ## [0.2.0] - 2026-11-06
 
 **Breaking change to the window model**: the single lookback span is split into

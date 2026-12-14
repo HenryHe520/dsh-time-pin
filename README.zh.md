@@ -63,7 +63,7 @@
 
 ## 安装
 
-要求：DSH `0.2.1-rc.x`（在 `0.2.1-rc.5` 上构建并验证）、Node.js `>= 20`；标题栏控件需要 Web/Desktop 版 DSH profile。Host 部分（命令、注入、证据过滤、静默播报）在任何交互式 profile 中可用。
+要求：**只支持 DSH `0.2.2-rc.5` 与 `0.3.0-rc.1` 两个版本**（`engines.dsh` 即 `0.2.2-rc.5 || 0.3.0-rc.1`，其他版本会被插件加载器拒绝）；标题栏控件需要 Web/Desktop 版 DSH profile。Host 部分（命令、注入、证据过滤、静默播报）在任何交互式 profile 中可用。
 
 ### 从本地路径安装
 
@@ -255,8 +255,9 @@ dsh plugin --profile desktop add dsh-time-pin
 
 ## 兼容性
 
-- DSH `0.2.1-rc.x`——在 `0.2.1-rc.5` 上构建并验证；`@deepseek-ai/dsh-*` 包 peer 范围 `>=0.2.1-rc <2`，`@deepseek-ai/cordis` `>=4.0.0-rc <5`，`@deepseek-ai/schemastery` `^3.18.0`，`zod` `^4`。0.1.0 构建还在 DSH desktop profile 中实机加载：bundle 行及其 config schema、标题栏 chip、插件界面的**配置**控件（`plugins.row.config` 贡献者 `dsh-time-pin#dsh-time-pin`）与 `time_pin_status` 工具均已注册并应答。
-- Node.js `>= 20`。
+- **只支持 DSH `0.2.2-rc.5` 与 `0.3.0-rc.1`。** `engines.dsh` 为 `0.2.2-rc.5 || 0.3.0-rc.1`，其他 DSH 版本会被加载器拒绝（`engines.dsh` 存在时它单独决定兼容性，peer 范围不参与）。`@deepseek-ai/dsh-*` peer 依赖也声明同一对版本。
+- 两个版本都针对本构建做过适配：DSH 0.3.0-rc.1 把会话投影注册改成异步 handle（`await register()` + `handle.stateOf(session)`），0.2.2-rc.5 仍是同步注册；插件同时兼容两种，并保留旧的按 key 读取作为兜底。Client 的 slot、locale、remote command、config-forms 与工具 API 在两个版本间未变。
+- Node.js 版本跟随运行中的 DSH（DSH 0.3.x 要求 Node 24.22.3+）；插件本身不额外要求更高 Node。
 - chip/面板需要 Web/Desktop 对话界面（`@deepseek-ai/dsh-client-ui-conversation`，随附的 remote-command 与 locale 模块一起加载）。Host 部分在任何交互式 profile 中可用；`/pin` 需要交互式命令入口（Web/Desktop 对话或交互式 `dsh` CLI）。无头/ACP 自动化没有命令入口，因此无法在那里修改窗口。
 - 无构建步骤：包是纯 ESM，Client 部分是手写的懒加载 bundle，因此从 Git 安装无需编译。
 

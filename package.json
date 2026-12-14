@@ -1,7 +1,7 @@
 {
   "name": "dsh-time-pin",
-  "version": "0.2.0",
-  "description": "Time Anchor (时间锚定) — pin the agent's \"as of\" clock and give every conversation a lookback evidence window (past, future, or BC), plus deterministic narration of long silent tasks.",
+  "version": "0.3.0",
+  "description": "Time Anchor (时间锚定) — pin the agent's \"as of\" clock and give every conversation a dated evidence window around it (past, future, or BC), plus deterministic narration of long silent tasks.",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
@@ -27,7 +27,7 @@
     "docs/screenshots/cover-16x9.png"
   ],
   "scripts": {
-    "test": "node --test tests/window.test.mjs tests/fold.test.mjs tests/text.test.mjs tests/evidence.test.mjs tests/silence.test.mjs tests/client.dom.test.mjs tests/host-wiring.test.mjs tests/host-schema.test.mjs",
+    "test": "node --test tests/window.test.mjs tests/fold.test.mjs tests/text.test.mjs tests/evidence.test.mjs tests/silence.test.mjs tests/client.dom.test.mjs tests/projection.test.mjs tests/manifest.test.mjs tests/host-wiring.test.mjs tests/host-schema.test.mjs",
     "test:client": "node --test tests/client.dom.test.mjs",
     "test:host": "node --test tests/host-wiring.test.mjs tests/host-schema.test.mjs",
     "preflight": "node scripts/preflight.mjs",
@@ -47,7 +47,7 @@
   "license": "MIT",
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.1-rc <2"
+    "dsh": "0.2.2-rc.5 || 0.3.0-rc.1"
   },
   "dsh": {
     "bundle": {
@@ -66,10 +66,10 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.0-rc <5",
     "@deepseek-ai/schemastery": "^3.18.0",
-    "@deepseek-ai/dsh-llm": ">=0.2.1-rc <2",
-    "@deepseek-ai/dsh-session": ">=0.2.1-rc <2",
-    "@deepseek-ai/dsh-session-projection": ">=0.2.1-rc <2",
-    "@deepseek-ai/dsh-tools": ">=0.2.1-rc <2",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5 || 0.3.0-rc.1",
+    "@deepseek-ai/dsh-session": "0.2.2-rc.5 || 0.3.0-rc.1",
+    "@deepseek-ai/dsh-session-projection": "0.2.2-rc.5 || 0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5 || 0.3.0-rc.1",
     "zod": "^4.0.0"
   },
   "peerDependenciesMeta": {
